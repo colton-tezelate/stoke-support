@@ -1,0 +1,169 @@
+:root {
+  color-scheme: dark;
+  --paper: #17110f;
+  --cream: #fff4e4;
+  --body: #dfd2c7;
+  --subtle: #c5b4a6;
+  --amber: #ffb574;
+  --line: #47342b;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font: 100% / 1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--body);
+  background: var(--paper) radial-gradient(ellipse 55rem 34rem at 80% 14%, #6126064d, transparent);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  width: min(90%, 69rem);
+}
+a {
+  color: var(--amber);
+  text-underline-offset: .2em;
+  text-decoration-thickness: .075em;
+  overflow-wrap: anywhere;
+}
+a:hover { color: var(--cream); }
+a:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: .3rem;
+  border-radius: .15rem;
+}
+.skip {
+  position: absolute;
+  top: -10rem;
+  left: 5%;
+  z-index: 1;
+  padding: .5rem 1rem;
+  background: var(--paper);
+}
+.skip:focus { top: 1rem; }
+header, nav, .brand, footer {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+header, footer {
+  justify-content: space-between;
+  padding-block: 1.45rem;
+}
+header { border-bottom: 1px solid var(--line); }
+header a {
+  text-decoration: none;
+  color: var(--body);
+}
+.brand {
+  color: var(--cream);
+  font: 600 1.42rem / 1.2 var(--serif);
+  letter-spacing: -.03em;
+}
+.brand img {
+  border-radius: 24%;
+  box-shadow: 0 0 0 1px #ffbb7c3d;
+}
+nav {
+  gap: clamp(1rem, 4vw, 2rem);
+  font-size: .97rem;
+  font-weight: 500;
+}
+nav a, footer a { padding-block: .65rem; }
+nav a[aria-current] {
+  color: var(--amber);
+  text-decoration: underline;
+  text-decoration-thickness: .11em;
+  text-underline-offset: .5em;
+}
+.hero, section {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.hero, .intro { padding-block: clamp(3rem, 6vw, 5rem); }
+.hero { align-items: center; }
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px #ffc89721, 0 1.3rem 3rem #08040340;
+}
+.eyebrow {
+  color: var(--amber);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-size: .76rem;
+  font-weight: 650;
+  margin: 0 0 1rem;
+}
+h1, h2 {
+  font-family: var(--serif);
+  color: var(--cream);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(3rem, 5.65vw, 4.5rem);
+  line-height: 1.04;
+  margin-bottom: 1.25rem;
+}
+h1 em { color: #ffca94; display: block; }
+h2 { font-size: clamp(1.8rem, 3.05vw, 2.3rem); line-height: 1.18; }
+p { font-size: 1.085rem; margin: 0; text-wrap: pretty; }
+p + p { margin-top: .85em; }
+.system, footer { font-size: .95rem; color: var(--subtle); }
+.system { line-height: 1.5; }
+section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2.1rem, 4vw, 3.15rem);
+}
+strong { color: var(--cream); font-weight: 600; }
+kbd {
+  padding: .09em .36em;
+  border: 1px solid #775644;
+  border-bottom-width: 2px;
+  background: #2a1d17;
+  border-radius: .3em;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: .91em;
+  line-height: 1.4;
+  font-weight: 500;
+}
+footer { border-top: 1px solid var(--line); padding-bottom: 2rem; }
+@media (max-width: 53rem) {
+  body { width: min(88%, 39rem); }
+  .hero, section { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 1.9rem; }
+  section { gap: 1rem; }
+  h1 { font-size: clamp(2.9rem, 10.5vw, 4.4rem); }
+  .hero, .intro { padding-block: 2.4rem; }
+  p { font-size: 1.04rem; }
+}
+@media (max-width: 30rem) {
+  header { padding-block: .85rem; gap: .3rem 1rem; }
+  .brand { gap: .55rem; font-size: 1.15rem; }
+  .brand img { width: 2.1rem; height: 2.1rem; }
+  nav { font-size: .91rem; gap: .85rem; }
+  .scene { border-radius: .65rem; }
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: white;
+    --cream: black;
+    --body: black;
+    --subtle: #333;
+    --amber: #5d2607;
+    --line: #888;
+  }
+  :root, body, kbd { background: white; }
+  .scene, nav, footer { display: none; }
+  h1 em { display: inline; color: black; }
+  h1 { font-size: 2rem; }
+  header, .hero, .intro, section { padding-block: .9rem; }
+  .hero, section { display: block; break-inside: avoid; }
+  h2 { font-size: 1.45rem; margin-bottom: .5rem; }
+  p { font-size: 11pt; }
+}
